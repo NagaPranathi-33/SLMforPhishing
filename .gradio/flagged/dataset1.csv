@@ -1,0 +1,18 @@
+SMS / Email Text,URL,Upload Screenshot (OCR Enabled),Detection Result,timestamp
+Urgent! Verify your account immediately.,,,"'
+Prediction: 🚨 PHISHING
+
+Ensemble probability: 0.5963
+
+Model-wise probabilities:
+[0.9897195100784302, 0.5919014811515808, 0.6333186030387878, 0.4590405821800232, 0.057299379259347916, 0.8464856743812561]
+",2025-12-17 17:30:45.225230
+"LIME and SHAP are applied after the ensemble decision, not inside the ensemble logic.
+They are integrated at the explanation/UI layer to explain why the final phishing decision was made, using the same input and the ensemble’s output.",,,"'
+Prediction: ✅ NOT PHISHING
+
+Ensemble probability: 0.0884
+
+Model-wise probabilities:
+[0.014148727990686893, 0.07834985852241516, 0.2814216613769531, 0.09725113213062286, 0.05770625174045563, 0.0016309649217873812]
+",2025-12-18 09:12:32.596541

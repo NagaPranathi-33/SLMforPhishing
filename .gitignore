@@ -1,0 +1,73 @@
+# =========================
+# Python
+# =========================
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+env/
+.venv/
+ENV/
+
+# Pip
+pip-log.txt
+pip-delete-this-directory.txt
+
+# =========================
+# Jupyter / Colab
+# =========================
+.ipynb_checkpoints
+*.ipynb
+
+# =========================
+# Model files (VERY IMPORTANT)
+# =========================
+*.pt
+*.pth
+*.bin
+*.ckpt
+*.onnx
+*.safetensors
+
+finetuned_models/
+checkpoints/
+models_weights/
+
+# =========================
+# SHAP / LIME Output Files
+# =========================
+outputs/
+*.png
+
+# =========================
+# HuggingFace cache
+# =========================
+.cache/
+.huggingface/
+datasets/
+transformers_cache/
+
+# =========================
+# Logs
+# =========================
+*.log
+logs/
+
+# =========================
+# System Files
+# =========================
+.DS_Store
+Thumbs.db
+
+# =========================
+# VSCode / IDE
+# =========================
+.vscode/
+.idea/
+
+# =========================
+# Gradio temporary files
+# =========================
+gradio_cached_examples/
