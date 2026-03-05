@@ -17,25 +17,48 @@ def extract_text_from_image(img):
 # -------------------------------
 # LIME BAR CHART
 # -------------------------------
-def plot_lime_bar_chart(lime_list):
-    import matplotlib.pyplot as plt
+# def plot_lime_bar_chart(lime_list):
+#     import matplotlib.pyplot as plt
+
+#     words = [item[0] for item in lime_list]
+#     scores = [item[1] for item in lime_list]
+
+#     # Color logic: red = phishing, green = not phishing
+#     colors = ["red" if score > 0 else "green" for score in scores]
+
+#     fig = plt.figure(figsize=(6, 4))
+#     plt.barh(words, scores, color=colors)
+
+#     plt.xlabel("Importance Score")
+#     plt.title("LIME Feature Importance")
+#     plt.axvline(x=0)  # vertical line at 0 for clarity
+#     plt.tight_layout()
+
+#     return fig
+
+import os
+
+def plot_lime_bar_chart(lime_list, save_dir="outputs"):
+
+    os.makedirs(save_dir, exist_ok=True)
 
     words = [item[0] for item in lime_list]
     scores = [item[1] for item in lime_list]
 
-    # Color logic: red = phishing, green = not phishing
     colors = ["red" if score > 0 else "green" for score in scores]
 
     fig = plt.figure(figsize=(6, 4))
     plt.barh(words, scores, color=colors)
-
     plt.xlabel("Importance Score")
     plt.title("LIME Feature Importance")
-    plt.axvline(x=0)  # vertical line at 0 for clarity
+    plt.axvline(x=0)
     plt.tight_layout()
 
-    return fig
+    save_path = os.path.join(save_dir, "lime_plot.png")
+    plt.savefig(save_path, format="png", bbox_inches="tight")
+    plt.close()
 
+    return save_path
 
 
 # def plot_combined_graph(lime_list, shap_image_path):
@@ -166,13 +189,17 @@ def analyze_input(input_text, input_url, input_image):
     """
 
     # ---- LIME ----
+    # lime_html, lime_list = get_lime_outputs(final_text)
+    # lime_plot = plot_lime_bar_chart(lime_list)
+
     lime_html, lime_list = get_lime_outputs(final_text)
-    lime_plot = plot_lime_bar_chart(lime_list)
+    lime_plot_path = plot_lime_bar_chart(lime_list)
 
     # ---- SHAP ----
     shap_plot = get_shap_outputs(final_text)
 
-    return summary, lime_html, lime_plot, shap_plot
+    #return summary, lime_html, lime_plot, shap_plot
+    return summary, lime_html, lime_plot_path, shap_plot
 
 
 
@@ -200,7 +227,9 @@ with gr.Blocks(theme=gr.themes.Soft(), css="""
 
     # -------- Title Section --------
     gr.Markdown('<div class="main-title">🛡️ AI-Based Phishing Detection System</div>')
-    gr.Markdown('<div class="subtitle">Multi-Model Ensemble with LIME & SHAP Explainability</div>')
+    gr.Markdown('<div style="font-size: 26px; text-align: center;">Multimodal Phishing Detection using SLMs and Explainability AI</div>')
+
+    #gr.Markdown('<div class="subtitle">Multimodal Ensemble with LIME & SHAP Explainability</div>')
 
     # -------- Input Section --------
     # with gr.Group():
@@ -246,9 +275,10 @@ with gr.Blocks(theme=gr.themes.Soft(), css="""
 
         # ---- Side-by-side graphs ----
         with gr.Row(equal_height=True):
-            output_lime_plot = gr.Plot(label="🖍️ LIME Explanation")
+            # output_lime_plot = gr.Plot(label="🖍️ LIME Explanation")
+            # output_shap_plot = gr.Image(label="🔍 SHAP Explanation")
+            output_lime_plot = gr.Image(label="🖍️ LIME Explanation")
             output_shap_plot = gr.Image(label="🔍 SHAP Explanation")
-
     analyze_btn.click(
         analyze_input,
         inputs=[input_text, input_url, input_image],

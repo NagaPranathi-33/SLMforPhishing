@@ -7,3 +7,9 @@ scikit-learn
 numpy==1.26.4
 numba==0.58.1
 shap==0.44.1
+
+transformers
+pandas
+scikit-learn
+lime
+matplotlib

@@ -5,12 +5,12 @@ from transformers import AutoTokenizer, AutoModelForSequenceClassification
 print("🚀 Loading ensemble models...")
 
 MODEL_PATHS = [
-    "/content/drive/MyDrive/SLM-for-phishing/finetuned_models/albert-phish-model",
-    "/content/drive/MyDrive/SLM-for-phishing/finetuned_models/distilbert-phish-model",
-    "/content/drive/MyDrive/SLM-for-phishing/finetuned_models/electra-phish-model",
-    "/content/drive/MyDrive/SLM-for-phishing/finetuned_models/minilm-phish-model",
-    "/content/drive/MyDrive/SLM-for-phishing/finetuned_models/tinybert-phish-model",
-    "/content/drive/MyDrive/SLM-for-phishing/finetuned_models/gpt2-phish-model",
+    "./finetuned_models/albert-phish-model",
+    "./finetuned_models/distilbert-phish-model",
+    "./finetuned_models/electra-phish-model",
+    "./finetuned_models/minilm-phish-model",
+    "./finetuned_models/tinybert-phish-model",
+    "./finetuned_models/gpt2-phish-model",
 ]
 
 tokenizers = []
